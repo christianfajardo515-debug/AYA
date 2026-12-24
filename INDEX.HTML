@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>A Christmas Little Surprise for Aya</title>
+<style>
+:root{--night:#071326;--navy:#0b1d34;--gold:#f6d98a;--cream:#fff6df;--green:#52765d;--line:rgba(246,217,138,.55)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 110%,#173654 0%,#0b1c32 48%,#030914 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 15%,#fff 99%,transparent),radial-gradient(2px 2px at 22% 33%,#ffe9ad 99%,transparent),radial-gradient(1px 1px at 70% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 99%,transparent),radial-gradient(2px 2px at 55% 68%,#ffe9ad 99%,transparent);background-size:230px 190px;z-index:-1}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.moon{position:fixed;right:9%;top:8%;width:76px;height:76px;border-radius:50%;background:#fff0b8;box-shadow:0 0 25px #ffe7a0,0 0 70px rgba(255,224,143,.35);opacity:.9}
+.moon:after{content:"";position:absolute;left:21px;top:-7px;width:70px;height:70px;border-radius:50%;background:#071326}
+.wrap{width:min(1050px,92%);margin:auto;position:relative;z-index:1}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 18px 50px}
+.hero-card{max-width:760px;padding:44px 26px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(10,29,51,.84),rgba(6,16,31,.72));box-shadow:0 0 50px rgba(246,217,138,.1),inset 0 0 35px rgba(255,255,255,.025);backdrop-filter:blur(8px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.03;margin:18px 0;color:#fff4d7;font-weight:normal;text-shadow:0 0 22px rgba(246,217,138,.28)}
+.script{font-style:italic;color:var(--gold)}
+.hero p{font-size:18px;line-height:1.7;color:#e7e2d5;max-width:560px;margin:16px auto 28px}
+.tree{font-size:clamp(100px,18vw,170px);line-height:1.2;filter:drop-shadow(0 0 24px rgba(246,217,138,.22));animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 35px rgba(246,217,138,.5))}}
+.btn{border:1px solid var(--line);border-radius:999px;background:linear-gradient(135deg,#294d3c,#173328);color:#fff4d7;padding:12px 22px;font:italic 16px Georgia;cursor:pointer;transition:.25s;box-shadow:0 5px 18px #0005}
+.btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#3b684e,#244735)}
+.btn.secondary{background:rgba(9,22,40,.72)}
+.section{padding:60px 0}
+.section-title{text-align:center;font-size:clamp(30px,5vw,43px);font-weight:normal;margin:0 0 12px}
+.sub{text-align:center;color:#c9c8c0;line-height:1.6;margin:0 auto 28px;max-width:620px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:28px auto}
+.navcard{border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;background:rgba(8,23,42,.76);cursor:pointer;transition:.25s}
+.navcard:hover{transform:translateY(-4px);box-shadow:0 10px 30px #0006;border-color:#f6d98a}
+.navcard .ico{font-size:34px;display:block;margin-bottom:10px}.navcard strong{font-size:19px;font-weight:normal}.navcard small{display:block;color:#bfc9cc;margin-top:7px;font:12px Arial}
+.panel{display:none;position:relative;margin:24px auto 50px;padding:26px;border:1px solid var(--line);border-radius:22px;background:rgba(5,17,32,.9);box-shadow:0 20px 60px #0008;animation:appear .35s ease}
+.panel.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.panel h2{font-size:30px;font-weight:normal;font-style:italic;color:var(--gold);margin:0}
+.close{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.photo{background:#f7f0dc;padding:9px 9px 28px;border-radius:4px;box-shadow:0 7px 18px #0008;transform:rotate(var(--r));cursor:pointer;transition:.25s}
+.photo:hover{transform:rotate(0) scale(1.035);z-index:2}
+.photo img{width:100%;height:240px;object-fit:cover;display:block;background:#ddd}
+.photo figcaption{color:#354235;text-align:center;font:italic 14px Georgia;padding-top:9px}
+.musicbox{max-width:650px;margin:auto;text-align:center;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#10243b,#091629)}
+.album{font-size:60px;margin:4px}.musicbox h3{font-size:28px;font-weight:normal;margin:8px}.musicbox p{color:#c9d0d2}
+iframe{width:100%;height:166px;border:0;border-radius:12px;margin-top:12px}
+.video-wrap{max-width:760px;margin:auto}.video-wrap video{width:100%;max-height:520px;border:1px solid var(--line);border-radius:16px;background:#000}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.wish{border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;background:rgba(255,255,255,.045)}
+.wish span{font-size:32px}.wish p{line-height:1.5;color:#e8e2d5}
+.letter{max-width:700px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(26,47,63,.75),rgba(9,22,39,.9));font-size:18px;line-height:1.85;color:#f0eadb}
+.letter .sign{color:var(--gold);font-style:italic;text-align:right;margin-top:20px}
+footer{text-align:center;padding:35px 10px 50px;color:#b8c1c4;font:12px Arial;letter-spacing:.08em}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}.lightbox img{max-width:95vw;max-height:88vh;object-fit:contain;border:8px solid #f8f0dd;box-shadow:0 0 40px #000}
+@media(max-width:600px){.hero-card{padding:32px 18px}.panel{padding:18px}.photo img{height:220px}.moon{width:55px;height:55px}.moon:after{width:53px;height:53px;left:16px}}
+</style>
+</head>
+<body>
+<div class="moon"></div><div class="snow" id="snow"></div>
+<header class="hero">
+ <div class="hero-card wrap">
+  <div class="eyebrow">A little Christmas surprise</div>
+  <div class="tree">🎄</div>
+  <h1>Merry Christmas,<br><span class="script">Aya</span></h1>
+  <p>Under this little Christmas sky, I made something just for you. I hope it brings a smile to your day.</p>
+  <button class="btn" onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">Open your surprise ✨</button>
+ </div>
+</header>
+<main class="wrap" id="surprise">
+ <section class="section">
+  <h2 class="section-title">A little world made for you</h2>
+  <p class="sub">Choose a little present below. Each one holds a small piece of this Christmas surprise.</p>
+  <div class="navgrid">
+   <div class="navcard" onclick="openPanel('memories')"><span class="ico">📸</span><strong>Our Memories</strong><small>Little moments worth keeping</small></div>
+   <div class="navcard" onclick="openPanel('song')"><span class="ico">🎵</span><strong>Our Song</strong><small>A song for this little surprise</small></div>
+   <div class="navcard" onclick="openPanel('clip')"><span class="ico">🎞️</span><strong>A Special Clip</strong><small>A moment to replay</small></div>
+   <div class="navcard" onclick="openPanel('wishes')"><span class="ico">💐</span><strong>A Bouquet of Wishes</strong><small>Little wishes for you</small></div>
+   <div class="navcard" onclick="openPanel('letter')"><span class="ico">💌</span><strong>One Last Note</strong><small>A Christmas message</small></div>
+  </div>
+  <section class="panel" id="memories">
+   <div class="panel-head"><h2>Our memories for you</h2><button class="close" onclick="closePanels()">×</button></div>
+   <p class="sub">A few snapshots, saved here like little ornaments.</p>
+   <div class="gallery" id="gallery"></div>
+  </section>
+  <section class="panel" id="song">
+   <div class="panel-head"><h2>A song for you</h2><button class="close" onclick="closePanels()">×</button></div>
+   <div class="musicbox"><div class="album">🌙🎶</div><div class="eyebrow">Now playing, when you press play</div><h3>Misteryoso</h3><p>Cup of Joe</p><iframe src="https://www.youtube-nocookie.com/embed/Svm0vY91oN0" title="Misteryoso by Cup of Joe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p>Let this song be the soundtrack to this little Christmas corner.</p><a class="btn secondary" href="https://youtu.be/Svm0vY91oN0" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+  </section>
+  <section class="panel" id="clip">
+   <div class="panel-head"><h2>A little moment to remember</h2><button class="close" onclick="closePanels()">×</button></div>
+   <p class="sub">A special clip, kept here just for this surprise.</p>
+   <div class="video-wrap"><video controls playsinline preload="metadata"><source src="assets/special-moment.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
+  </section>
+  <section class="panel" id="wishes">
+   <div class="panel-head"><h2>A bouquet of wishes</h2><button class="close" onclick="closePanels()">×</button></div>
+   <p class="sub">A few things I hope this season brings your way.</p>
+   <div class="wishes">
+    <div class="wish"><span>✨</span><p>May your days be filled with little reasons to smile.</p></div>
+    <div class="wish"><span>🌷</span><p>May you always feel appreciated and surrounded by kindness.</p></div>
+    <div class="wish"><span>🌟</span><p>May your dreams keep growing, one step at a time.</p></div>
+    <div class="wish"><span>🕊️</span><p>May you find peace, good health, and happiness in the year ahead.</p></div>
+    <div class="wish"><span>🎁</span><p>May life surprise you with beautiful moments you never expected.</p></div>
+    <div class="wish"><span>💛</span><p>And may you never forget how much your presence can brighten a day.</p></div>
+   </div>
+  </section>
+  <section class="panel" id="letter">
+   <div class="panel-head"><h2>A little Christmas note</h2><button class="close" onclick="closePanels()">×</button></div>
+   <div class="letter">
+    Hi, Aya!<br><br>
+    Merry Christmas! I hope this season gives you time to rest, laugh, enjoy the little things, and make more memories worth keeping. I just wanted to make something simple to remind you that you are appreciated. Thank you for being part of some moments that have become special to me.<br><br>
+    I hope the coming year brings you happiness, good health, courage for every challenge, and plenty of reasons to be proud of yourself. Keep being you, and never stop looking forward to the good things ahead.<br><br>
+    Have a warm, peaceful, and beautiful Christmas. ✨
+    <div class="sign">— Someone wishing you well</div>
+   </div>
+  </section>
+ </section>
+</main>
+<footer>MADE WITH CHRISTMAS CHEER · JUST FOR AYA · 2026</footer>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><img id="lightboxImg" alt="Enlarged memory"></div>
+<script>
+const photoFiles = [
+ "assets/photo-01.webp","assets/photo-02.webp","assets/photo-03.webp","assets/photo-04.jpg",
+ "assets/photo-05.webp","assets/photo-06.webp","assets/photo-07.webp","assets/photo-08.webp",
+ "assets/photo-09.webp","assets/photo-10.webp"
+];
+const captions = [
+ "A little snapshot together","A moment under the open sky","A playful little memory",
+ "One for the memory book","A sweet Christmas-time moment","A day by the water",
+ "A tiny friend and a big smile","A candid moment to keep","Another sunny-day memory","A happy moment with friends"
+];
+const gallery=document.getElementById("gallery");
+photoFiles.forEach((src,i)=>{
+ const fig=document.createElement("figure");fig.className="photo";fig.style.setProperty("--r",`${(i%2?1:-1)*(i%3+1)}deg`);
+ const img=document.createElement("img");img.src=src;img.alt=`Memory ${i+1}`;img.loading="lazy";
+ img.onerror=()=>{fig.style.display="none"};
+ img.onclick=()=>{document.getElementById("lightboxImg").src=src;document.getElementById("lightbox").classList.add("show")};
+ const cap=document.createElement("figcaption");cap.textContent=captions[i];
+ fig.append(img,cap);gallery.append(fig);
+});
+function openPanel(id){closePanels();document.getElementById(id).classList.add("active");document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"});}
+function closePanels(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));}
+const snow=document.getElementById("snow");
+for(let i=0;i<55;i++){const f=document.createElement("span");f.className="flake";f.textContent=Math.random()>.5?"❄":"·";f.style.left=Math.random()*100+"%";f.style.animationDuration=(7+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.fontSize=(8+Math.random()*12)+"px";snow.append(f);}
+</script>
+</body>
+</html>
